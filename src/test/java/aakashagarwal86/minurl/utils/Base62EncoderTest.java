@@ -28,4 +28,42 @@ public class Base62EncoderTest {
         String base62 = base62Encoder.toBase62(-1);
         Assertions.assertEquals("0", base62);
     }
+
+    @Test
+    void givenZero_whenDecodingBase62_thenGetZero() {
+        Assertions.assertEquals(0, base62Encoder.fromBase62("0"));
+    }
+
+    @Test
+    void givenSingleDigit_whenDecodingBase62_thenGetDigit() {
+        Assertions.assertEquals(5, base62Encoder.fromBase62("5"));
+    }
+
+    @Test
+    void given1c_whenDecodingBase62_thenGet100() {
+        Assertions.assertEquals(100, base62Encoder.fromBase62("1c"));
+    }
+
+    @Test
+    void givenZ_whenDecodingBase62_thenGet61() {
+        Assertions.assertEquals(61, base62Encoder.fromBase62("z"));
+    }
+
+    @Test
+    void given10_whenDecodingBase62_thenGet62() {
+        Assertions.assertEquals(62, base62Encoder.fromBase62("10"));
+    }
+
+    @Test
+    void givenRoundTrip_whenDecodingBase62_thenGetOriginalValue() {
+        int num = 123456;
+        String base62 = base62Encoder.toBase62(num);
+        Assertions.assertEquals(num, base62Encoder.fromBase62(base62));
+    }
+
+    @Test
+    void givenInvalidChar_whenDecodingBase62_thenThrow() {
+        Assertions.assertThrows(
+                IllegalArgumentException.class, () -> base62Encoder.fromBase62("1!"));
+    }
 }
