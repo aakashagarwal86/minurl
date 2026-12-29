@@ -9,8 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 public class Base62EncoderTest {
 
-    @InjectMocks
-    private Base62Encoder base62Encoder;
+    @InjectMocks private Base62Encoder base62Encoder;
 
     @Test
     void givenValidValue_whenEncodingBase62_thenGetResult() {

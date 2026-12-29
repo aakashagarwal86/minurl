@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -20,11 +19,9 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 @ActiveProfiles("test")
 public class MinUrlControllerTest {
 
-    @Autowired
-    private RestTestClient restTestClient;
+    @Autowired private RestTestClient restTestClient;
 
-    @MockitoBean
-    private MinimizeUrlService minimizeUrlService;
+    @MockitoBean private MinimizeUrlService minimizeUrlService;
 
     @Test
     void givenCorrectData_whenCreateNewMinUrl_thenShouldReturnMinUrl() {
@@ -32,48 +29,52 @@ public class MinUrlControllerTest {
         MinimizeUrlResponse response = new MinimizeUrlResponse("1mTa3i");
         Mockito.when(minimizeUrlService.minimizeUrl(Mockito.any())).thenReturn(response);
 
-        restTestClient.post()
+        restTestClient
+                .post()
                 .uri("/api/minimize")
                 .accept(MediaType.APPLICATION_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(request)
                 .exchange()
-                .expectStatus().isOk()
+                .expectStatus()
+                .isOk()
                 .expectBody(MinimizeUrlResponse.class);
     }
 
     @Test
     void givenNullUrl_whenCreateNewMinUrl_thenShouldReturnWith400() {
         MinimizeUrlRequest request = new MinimizeUrlRequest();
-        restTestClient.post()
+        restTestClient
+                .post()
                 .uri("/api/minimize")
                 .accept(MediaType.APPLICATION_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(request)
                 .exchange()
-                .expectStatus().isBadRequest();
+                .expectStatus()
+                .isBadRequest();
     }
 
     @Test
     void givenEmptyUrl_whenCreateNewMinUrl_thenShouldReturnWith400() {
         MinimizeUrlRequest request = new MinimizeUrlRequest("");
-        restTestClient.post()
+        restTestClient
+                .post()
                 .uri("/api/minimize")
                 .accept(MediaType.APPLICATION_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(request)
                 .exchange()
-                .expectStatus().isBadRequest();
+                .expectStatus()
+                .isBadRequest();
     }
 
     @Test
     void givenShortUrl_whenRedirect_thenReturns302ToOriginalUrl() {
-        Mockito.when(minimizeUrlService.findOriginalUrl("abc")).thenReturn("https://www.google.com");
+        Mockito.when(minimizeUrlService.findOriginalUrl("abc"))
+                .thenReturn("https://www.google.com");
 
-        restTestClient.get()
-                .uri("/api/minimize/abc")
-                .exchange()
-                .expectStatus().isFound();
+        restTestClient.get().uri("/api/minimize/abc").exchange().expectStatus().isFound();
     }
 
     @Test
@@ -81,17 +82,21 @@ public class MinUrlControllerTest {
         Mockito.when(minimizeUrlService.findOriginalUrl("unknown"))
                 .thenThrow(new IllegalArgumentException("Short URL not found"));
 
-        restTestClient.get()
+        restTestClient
+                .get()
                 .uri("/api/minimize/unknown")
                 .exchange()
-                .expectStatus().isEqualTo(HttpStatus.NOT_FOUND);
+                .expectStatus()
+                .isEqualTo(HttpStatus.NOT_FOUND);
     }
 
     @Test
     void givenEmptyShortUrl_whenRedirect_thenReturns404() {
-        restTestClient.get()
+        restTestClient
+                .get()
                 .uri("/api/minimize/")
                 .exchange()
-                .expectStatus().isEqualTo(HttpStatus.NOT_FOUND);
+                .expectStatus()
+                .isEqualTo(HttpStatus.NOT_FOUND);
     }
 }

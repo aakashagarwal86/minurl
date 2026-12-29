@@ -4,30 +4,23 @@ import aakashagarwal86.minurl.dto.requst.MinimizeUrlRequest;
 import aakashagarwal86.minurl.dto.response.MinimizeUrlResponse;
 import aakashagarwal86.minurl.entity.MinifiedUrl;
 import aakashagarwal86.minurl.repository.MinifiedUrlRepository;
+import java.util.Optional;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.LazyInitializationExcludeFilter;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.RestTestClient;
-
-import java.util.Optional;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
 @ActiveProfiles("test")
 public class MinifyUrlIntegrationTest {
-    @Autowired
-    private RestTestClient restTestClient;
+    @Autowired private RestTestClient restTestClient;
 
-    @Autowired
-    private MinifiedUrlRepository minifiedUrlRepository;
-
+    @Autowired private MinifiedUrlRepository minifiedUrlRepository;
 
     @BeforeEach
     void setup() {
@@ -37,14 +30,17 @@ public class MinifyUrlIntegrationTest {
     @Test
     void minifyUrlTest() {
         MinimizeUrlRequest request = new MinimizeUrlRequest("https://www.google.com");
-        MinimizeUrlResponse responseBody = restTestClient.post()
-                .uri("/api/minimize")
-                .body(request)
-                .exchange()
-                .expectStatus().isOk()
-                .expectBody(MinimizeUrlResponse.class)
-                .returnResult()
-                .getResponseBody();
+        MinimizeUrlResponse responseBody =
+                restTestClient
+                        .post()
+                        .uri("/api/minimize")
+                        .body(request)
+                        .exchange()
+                        .expectStatus()
+                        .isOk()
+                        .expectBody(MinimizeUrlResponse.class)
+                        .returnResult()
+                        .getResponseBody();
 
         Assertions.assertNotNull(responseBody);
         Assertions.assertEquals("1mTa3i", responseBody.getShortUrl());

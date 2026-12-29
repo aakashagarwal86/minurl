@@ -16,14 +16,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 public class MinUrlServiceTest {
 
-    @Spy
-    private Base62Encoder base62Encoder;
+    @Spy private Base62Encoder base62Encoder;
 
-    @Mock
-    private MinifiedUrlRepository minifiedUrlRepository;
+    @Mock private MinifiedUrlRepository minifiedUrlRepository;
 
-    @InjectMocks
-    private MinimizeUrlService service;
+    @InjectMocks private MinimizeUrlService service;
 
     @Test
     void givenAUrl_whenMinimizing_thenGetResult() {

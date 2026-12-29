@@ -6,11 +6,10 @@ import aakashagarwal86.minurl.entity.MinifiedUrl;
 import aakashagarwal86.minurl.repository.MinifiedUrlRepository;
 import aakashagarwal86.minurl.utils.Base62Encoder;
 import jakarta.validation.constraints.NotEmpty;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
@@ -20,7 +19,10 @@ public class MinimizeUrlService {
     private final Base62Encoder base62Encoder;
 
     public String findOriginalUrl(String shortUrl) {
-        MinifiedUrl minifiedUrl = minifiedUrlRepository.findById(shortUrl).orElseThrow(() -> new IllegalArgumentException("Short URL not found"));
+        MinifiedUrl minifiedUrl =
+                minifiedUrlRepository
+                        .findById(shortUrl)
+                        .orElseThrow(() -> new IllegalArgumentException("Short URL not found"));
         return minifiedUrl.getUrl();
     }
 

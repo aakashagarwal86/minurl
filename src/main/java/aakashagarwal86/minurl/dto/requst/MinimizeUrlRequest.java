@@ -9,6 +9,5 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MinimizeUrlRequest {
-    @NotEmpty
-    private String url;
+    @NotEmpty private String url;
 }
