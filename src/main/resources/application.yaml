@@ -1,3 +1,8 @@
 spring:
   application:
     name: minurl
+  datasource:
+    url: ${db.url}
+    driverClassName: com.mysql.cj.jdbc.Driver
+    username: ${db.username}
+    password: ${db.password}

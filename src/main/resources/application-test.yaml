@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: minurl
+  datasource:
+    url: jdbc:h2:mem:minifyurltestdb
+    driverClassName: org.h2.Driver
+    username: testuser
+    password: testpassword
