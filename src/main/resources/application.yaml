@@ -6,3 +6,17 @@ spring:
     driverClassName: com.mysql.cj.jdbc.Driver
     username: ${db.username}
     password: ${db.password}
+  data:
+    redis:
+      host: ${redis.host:localhost}
+      port: ${redis.port:6379}
+#      password: ${redis.password:}
+#      database: ${redis.database:0}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+app:
+  redis:
+    counter:
+      key: url-counter

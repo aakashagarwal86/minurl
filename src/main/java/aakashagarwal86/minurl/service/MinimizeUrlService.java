@@ -17,6 +17,7 @@ public class MinimizeUrlService {
 
     private final MinifiedUrlRepository minifiedUrlRepository;
     private final Base62Encoder base62Encoder;
+    private final RedisCounterService redisCounterService;
 
     public String findOriginalUrl(String shortUrl) {
         MinifiedUrl minifiedUrl =
@@ -43,7 +44,7 @@ public class MinimizeUrlService {
     }
 
     private String getShortCode(@NotEmpty String url) {
-        int hash = Math.abs(url.hashCode());
-        return base62Encoder.toBase62(hash);
+        int counter = redisCounterService.incrementAndReadCounter();
+        return base62Encoder.toBase62(counter);
     }
 }

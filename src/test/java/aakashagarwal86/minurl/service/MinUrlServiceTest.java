@@ -1,6 +1,8 @@
 package aakashagarwal86.minurl.service;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import aakashagarwal86.minurl.dto.requst.MinimizeUrlRequest;
 import aakashagarwal86.minurl.dto.response.MinimizeUrlResponse;
@@ -24,14 +26,18 @@ class MinUrlServiceTest {
 
     @Mock private MinifiedUrlRepository minifiedUrlRepository;
 
+    @Mock private RedisCounterService redisCounterService;
+
     @InjectMocks private MinimizeUrlService service;
 
     @Test
     void givenAUrl_whenMinimizing_thenGetResult() {
+        int counter = 100;
+        when(redisCounterService.incrementAndReadCounter()).thenReturn(counter);
         MinimizeUrlRequest request = new MinimizeUrlRequest("https://www.google.com");
         MinimizeUrlResponse response = service.minimizeUrl(request);
         Assertions.assertNotNull(response);
-        Assertions.assertEquals("1mTa3i", response.getShortUrl());
+        Assertions.assertEquals(base62Encoder.toBase62(counter), response.getShortUrl());
         Mockito.verify(minifiedUrlRepository, Mockito.times(1)).save(Mockito.any());
     }
 
